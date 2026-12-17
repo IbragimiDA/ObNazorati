@@ -5,8 +5,9 @@ import { AidRequestStatus } from '../../domain/types';
 import { StatusBadge } from '../../ui/StatusBadge';
 
 export const SocialObjectsPage: React.FC = () => {
-  const { db, role, createAidRequest, updateAidRequestStatus, updateResidentReportStatus } =
+  const { db, lang, role, createAidRequest, updateAidRequestStatus, updateResidentReportStatus } =
     useApp();
+  const isTj = lang === 'tj';
   const [aidHousehold, setAidHousehold] = useState('H-04');
   const [aidDesc, setAidDesc] = useState('Требуется подвоз питьевой воды (20 л)');
 
@@ -23,10 +24,14 @@ export const SocialObjectsPage: React.FC = () => {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-extrabold text-slate-900">
-          Социальные объекты и адресная помощь (Раздел 11.3)
+          {isTj
+            ? 'Иншооти иҷтимоӣ ва кӯмаки суроғавӣ (Бахши 11.3)'
+            : 'Социальные объекты и адресная помощь (Раздел 11.3)'}
         </h1>
         <p className="text-sm text-slate-600">
-          Соцобъекты учитываются отдельно и не увеличивают число семей в охвате (тест S1).
+          {isTj
+            ? 'Иншооти иҷтимоӣ дар алоҳидагӣ ба ҳисоб гирифта мешаванд ва шумораи оилаҳоро дар фарогирӣ зиёд намекунанд.'
+            : 'Соцобъекты учитываются отдельно и не увеличивают число семей в охвате (тест S1).'}
         </p>
       </div>
 
@@ -34,7 +39,11 @@ export const SocialObjectsPage: React.FC = () => {
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-3">
         <div className="flex items-center gap-2 font-bold text-slate-900">
           <Building2 className="h-5 w-5 text-sky-700" />
-          <span>Реестр социальных объектов (демо-объекты вымышленные)</span>
+          <span>
+            {isTj
+              ? 'Феҳристи иншооти иҷтимоӣ (иншооти намоишӣ)'
+              : 'Реестр социальных объектов (демо-объекты вымышленные)'}
+          </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

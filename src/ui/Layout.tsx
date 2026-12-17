@@ -92,7 +92,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           </NavLink>
           <NavLink to="/business" className={navLinkClass} onClick={() => setMobileMenuOpen(false)}>
             <TrendingUp className="h-4 w-4 shrink-0" />
-            <span>Экономика и внедрение</span>
+            <span>{lang === 'tj' ? 'Иқтисод ва татбиқ' : 'Экономика и внедрение'}</span>
           </NavLink>
         </nav>
       </div>
@@ -208,10 +208,22 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                   ? 'border-rose-300 bg-rose-100 text-rose-900'
                   : 'border-emerald-300 bg-emerald-50 text-emerald-900'
               }`}
-              title="Имитация работы без интернета (NFR-03 / E4)"
+              title={
+                lang === 'tj'
+                  ? 'Тақлиди кор бе интернет (NFR-03 / E4)'
+                  : 'Имитация работы без интернета (NFR-03 / E4)'
+              }
             >
               {db.offlineSimulated ? <WifiOff className="h-3 w-3" /> : <Wifi className="h-3 w-3" />}
-              <span>{db.offlineSimulated ? 'Офлайн-имитация' : 'Онлайн (демо)'}</span>
+              <span>
+                {db.offlineSimulated
+                  ? lang === 'tj'
+                    ? 'Тақлиди офлайн'
+                    : 'Офлайн-имитация'
+                  : lang === 'tj'
+                    ? 'Онлайн (намоиш)'
+                    : 'Онлайн (демо)'}
+              </span>
             </button>
             <span className="text-slate-600 hidden sm:inline">{t.app.timezone}</span>
           </div>
@@ -363,7 +375,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       {/* Backup / Restore Modal */}
       <Modal
         open={backupModalOpen}
-        title="Локальная резервная копия (JSON)"
+        title={lang === 'tj' ? 'Нусхаи эҳтиётии маҳаллӣ (JSON)' : 'Локальная резервная копия (JSON)'}
         onClose={() => {
           setBackupModalOpen(false);
           setImportMsg('');
@@ -371,8 +383,9 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       >
         <div className="space-y-4">
           <p className="text-xs text-slate-600">
-            Данные хранятся локально в браузере (localStorage). Вы можете скачать резервную копию
-            перед защитой или восстановить состояние из JSON.
+            {lang === 'tj'
+              ? 'Маълумот дар браузер (localStorage) маҳаллӣ нигоҳ дошта мешавад. Шумо метавонед нусхаи эҳтиётиро пеш аз ҳимоя боргирӣ кунед ё аз JSON барқарор намоед.'
+              : 'Данные хранятся локально в браузере (localStorage). Вы можете скачать резервную копию перед защитой или восстановить состояние из JSON.'}
           </p>
           <button
             type="button"

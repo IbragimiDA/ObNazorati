@@ -8,6 +8,7 @@ import { formatDushanbeDateTime } from '../../domain/validation';
 export const EmergencyPage: React.FC = () => {
   const {
     db,
+    lang,
     updateStationState,
     triggerStationEmergency,
     closeEmergency,
@@ -15,6 +16,7 @@ export const EmergencyPage: React.FC = () => {
     updateTankerStatus,
     addHydrometWarning,
   } = useApp();
+  const isTj = lang === 'tj';
 
   const [stationId, setStationId] = useState(db.stations[0]?.id ?? 'ns-01');
   const [emReason, setEmReason] = useState('Отключение электроэнергии на фидере');
@@ -113,7 +115,7 @@ export const EmergencyPage: React.FC = () => {
             <div className="flex items-center justify-between">
               <div>
                 <div className="text-sm font-extrabold text-slate-900">{st.code}</div>
-                <div className="text-xs text-slate-500">{st.nameRu}</div>
+                <div className="text-xs text-slate-500">{isTj ? st.nameTj : st.nameRu}</div>
               </div>
               <Zap className={`h-5 w-5 ${st.powerState === 'ok' ? 'text-emerald-600' : 'text-rose-600'}`} />
             </div>
@@ -121,9 +123,9 @@ export const EmergencyPage: React.FC = () => {
             <div className="space-y-2 text-xs">
               {(
                 [
-                  ['powerState', 'Свет (питание)'],
-                  ['pumpState', 'Насос'],
-                  ['waterState', 'Подача воды'],
+                  ['powerState', isTj ? 'Барқ (таъминот)' : 'Свет (питание)'],
+                  ['pumpState', isTj ? 'Насос' : 'Насос'],
+                  ['waterState', isTj ? 'Таъмини об' : 'Подача воды'],
                 ] as const
               ).map(([field, label]) => (
                 <div key={field} className="flex items-center justify-between gap-2">

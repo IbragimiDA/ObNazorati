@@ -142,17 +142,25 @@ export const GovernancePage: React.FC = () => {
           <div className="flex flex-wrap items-center gap-2 mb-1">
             <StatusBadge variant="info">
               <Lock className="h-3 w-3" />
-              <span>Только чтение (GOV-01)</span>
+              <span>{lang === 'tj' ? 'Танҳо барои хондан (GOV-01)' : 'Только чтение (GOV-01)'}</span>
             </StatusBadge>
-            <StatusBadge variant="warning">Учебные данные • Без персональных данных</StatusBadge>
+            <StatusBadge variant="warning">
+              {lang === 'tj'
+                ? 'Маълумоти таълимӣ • Бе маълумоти шахсӣ'
+                : 'Учебные данные • Без персональных данных'}
+            </StatusBadge>
           </div>
           <h1 className="text-2xl font-extrabold text-slate-900">
-            Обзор для органов и руководителей водного сектора
+            {lang === 'tj'
+              ? 'Шарҳ барои мақомот ва роҳбарияти соҳаи об'
+              : 'Обзор для органов и руководителей водного сектора'}
           </h1>
           <p className="text-xs text-slate-600 mt-1">
-            Обновлено (Asia/Dushanbe):{' '}
-            <strong>{formatDushanbeDateTime(db.lastUpdatedAt)}</strong> • Показаны только
-            агрегированные показатели по 4 районам Душанбе.
+            {lang === 'tj' ? 'Навсозӣ (Asia/Dushanbe):' : 'Обновлено (Asia/Dushanbe):'}{' '}
+            <strong>{formatDushanbeDateTime(db.lastUpdatedAt)}</strong> •{' '}
+            {lang === 'tj'
+              ? 'Танҳо нишондиҳандаҳои ҷамъбастӣ аз рӯи 4 ноҳияи Душанбе нишон дода шудаанд.'
+              : 'Показаны только агрегированные показатели по 4 районам Душанбе.'}
           </p>
         </div>
 

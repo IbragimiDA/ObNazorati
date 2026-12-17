@@ -106,17 +106,22 @@ export const DashboardPage: React.FC = () => {
     })
     .join(', ');
 
+  const isTj = lang === 'tj';
+
   return (
     <div className="space-y-6">
       {/* Header + Outage Selector */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-extrabold text-slate-900">
-            Панель диспетчера {currentVersion ? `— версия V${currentVersion.versionNo}` : '— черновик'}
+            {isTj
+              ? `Лавҳаи диспетчер ${currentVersion ? `— нусхаи V${currentVersion.versionNo}` : '— лоиҳа'}`
+              : `Панель диспетчера ${currentVersion ? `— версия V${currentVersion.versionNo}` : '— черновик'}`}
           </h1>
           <p className="text-sm text-slate-600 mt-0.5">
             {selectedOutage.title}: {selectedOutage.draft.date}, {selectedOutage.draft.startTime}–
-            {selectedOutage.draft.restoreTime} • ул. {streetNames || 'не выбраны'}
+            {selectedOutage.draft.restoreTime} • {isTj ? 'кӯч.' : 'ул.'}{' '}
+            {streetNames || (isTj ? 'интихоб нашудааст' : 'не выбраны')}
           </p>
         </div>
 
@@ -124,12 +129,12 @@ export const DashboardPage: React.FC = () => {
           <select
             value={selectedOutage.id}
             onChange={(e) => setSelectedOutageId(e.target.value)}
-            aria-label="Выбор отключения"
+            aria-label={isTj ? 'Интихоби қатъи об' : 'Выбор отключения'}
             className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800"
           >
             {db.outages.map((o) => (
               <option key={o.id} value={o.id}>
-                {o.title} ({o.currentVersionId ? 'опубл.' : 'черновик'})
+                {o.title} ({o.currentVersionId ? (isTj ? 'нашр.' : 'опубл.') : isTj ? 'лоиҳа' : 'черновик'})
               </option>
             ))}
           </select>
@@ -139,7 +144,7 @@ export const DashboardPage: React.FC = () => {
             className="inline-flex items-center gap-2 rounded-xl bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800"
           >
             <PhoneForwarded className="h-4 w-4" />
-            <span>Перейти в очередь</span>
+            <span>{isTj ? 'Ба навбат гузаштан' : 'Перейти в очередь'}</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -149,16 +154,18 @@ export const DashboardPage: React.FC = () => {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="rounded-2xl border border-sky-100 bg-white p-4 shadow-xs">
           <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
-            <span>Затронуто семей</span>
+            <span>{isTj ? 'Хонаводаҳои фарогирифта' : 'Затронуто семей'}</span>
             <Users className="h-4 w-4 text-sky-600" />
           </div>
           <div className="mt-2 text-2xl font-extrabold text-slate-900">{coverage.activeCount}</div>
-          <div className="text-xs text-slate-500 mt-0.5">активных получателей</div>
+          <div className="text-xs text-slate-500 mt-0.5">
+            {isTj ? 'қабулкунандагони фаъол' : 'активных получателей'}
+          </div>
         </div>
 
         <div className="rounded-2xl border border-emerald-200 bg-white p-4 shadow-xs">
           <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
-            <span>Охват актуальной версии</span>
+            <span>{isTj ? 'Фарогирии нусхаи ҷорӣ' : 'Охват актуальной версии'}</span>
             <CheckCircle2 className="h-4 w-4 text-emerald-600" />
           </div>
           <div className="mt-2 text-2xl font-extrabold text-emerald-700">

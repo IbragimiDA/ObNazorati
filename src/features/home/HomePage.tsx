@@ -71,12 +71,14 @@ export const HomePage: React.FC = () => {
           ObNazorat — {lang === 'tj' ? '«Ҳар хонавода хабардор»' : '«Каждый дом в курсе»'}
         </h1>
         <p className="mt-2 text-base font-semibold text-teal-800">
-          Об = вода • Назорат = контроль информирования и обратной связи
+          {lang === 'tj'
+            ? 'Об = об • Назорат = мушоҳидаи огоҳсозӣ ва робитаи дуҷониба'
+            : 'Об = вода • Назорат = контроль информирования и обратной связи'}
         </p>
 
         <p className="mt-4 max-w-3xl text-sm sm:text-base text-slate-700 leading-relaxed">
           {lang === 'tj'
-            ? 'Платформаи назорати огоҳсозии хонаводаҳо дар шаҳри Душанбе: диспетчер пешакӣ сокинонро аз қатъшавии об огоҳ мекунад, мебинад ки маҳз ҷадвали амалкунандаро кӣ тасдиқ кардааст ва бо кӣ бояд такрор тамос гирад.'
+            ? 'Платформаи назорати огоҳсозии хонаводаҳо дар шаҳри Душанбе: диспетчер пешакӣ сокинонро аз қатъи об огоҳ мекунад, мебинад, ки маҳз ҷадвали амалкунандаро кӣ тасдиқ кардааст ва бо кӣ бояд такроран тамос гирад.'
             : 'Платформа своевременного оповещения домохозяйств города Душанбе: диспетчер заранее сообщает о работах, видит, кто подтвердил именно актуальную версию графика, и получает готовую очередь повторных контактов через мессенджеры, звонок и махаллю.'}
         </p>
 
@@ -86,26 +88,26 @@ export const HomePage: React.FC = () => {
             className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-sky-700 to-teal-600 px-6 py-3 text-sm font-bold text-white shadow-sm hover:opacity-95"
           >
             <Play className="h-4 w-4" />
-            <span>Открыть демо</span>
+            <span>{lang === 'tj' ? 'Кушодани намоиш' : 'Открыть демо'}</span>
           </Link>
           <Link
             to="/dispatcher/dashboard"
             className="inline-flex items-center gap-2 rounded-2xl border border-sky-300 bg-white px-5 py-3 text-sm font-semibold text-sky-900 hover:bg-sky-50"
           >
-            <span>Рабочее место диспетчера</span>
+            <span>{lang === 'tj' ? 'Ҷойи кории диспетчер' : 'Рабочее место диспетчера'}</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
             to="/resident"
             className="inline-flex items-center gap-2 rounded-2xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50"
           >
-            <span>Экран жителя</span>
+            <span>{lang === 'tj' ? 'Кабинети сокин' : 'Экран жителя'}</span>
           </Link>
           <Link
             to="/governance"
             className="inline-flex items-center gap-2 rounded-2xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50"
           >
-            <span>Обзор для руководства</span>
+            <span>{lang === 'tj' ? 'Шарҳи роҳбарият' : 'Обзор для руководства'}</span>
           </Link>
         </div>
       </section>
@@ -116,13 +118,25 @@ export const HomePage: React.FC = () => {
           <ShieldCheck className="h-6 w-6 text-amber-700 shrink-0 mt-0.5" />
           <div>
             <h2 className="text-lg font-extrabold text-slate-900">
-              Главный принцип ObNazorat
+              {lang === 'tj' ? 'Принсипи асосии ObNazorat' : 'Главный принцип ObNazorat'}
             </h2>
             <p className="text-sm text-slate-800 mt-1">
-              В обычном чате или рассылке <strong>«отправлено»</strong> принимают за{' '}
-              <strong>«получено»</strong>, а после переноса времени старое «ок» выглядит как
-              согласие с новым графиком. ObNazorat привязывает каждый ответ к версии и ревизии
-              графика: <strong>«получил старый график» ≠ «знает новый»</strong>.
+              {lang === 'tj' ? (
+                <>
+                  Дар паёмрасонҳои оддӣ <strong>«фиристода шуд»</strong>-ро ҳамчун{' '}
+                  <strong>«гирифта шуд»</strong> мешуморанд ва пас аз тағйири вақт тасдиқи кӯҳна
+                  ҳамчун розигӣ ба ҷадвали нав ба назар мерасад. ObNazorat ҳар як ҷавобро ба
+                  нусхаи мушаххаси ҷадвал мепайвандад:{' '}
+                  <strong>«ҷадвали кӯҳнаро гирифт» ≠ «ҷадвали навро медонад»</strong>.
+                </>
+              ) : (
+                <>
+                  В обычном чате или рассылке <strong>«отправлено»</strong> принимают за{' '}
+                  <strong>«получено»</strong>, а после переноса времени старое «ок» выглядит как
+                  согласие с новым графиком. ObNazorat привязывает каждый ответ к версии и ревизии
+                  графика: <strong>«получил старый график» ≠ «знает новый»</strong>.
+                </>
+              )}
             </p>
           </div>
         </div>
@@ -130,7 +144,9 @@ export const HomePage: React.FC = () => {
 
       {/* How it works: 4 steps */}
       <section className="space-y-4">
-        <h2 className="text-xl font-extrabold text-slate-900">Как это работает (4 шага)</h2>
+        <h2 className="text-xl font-extrabold text-slate-900">
+          {lang === 'tj' ? 'Чӣ тавр кор мекунад (4 қадам)' : 'Как это работает (4 шага)'}
+        </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {steps.map((s) => {
             const Icon = s.icon;
@@ -143,7 +159,9 @@ export const HomePage: React.FC = () => {
                   <Icon className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-teal-700">ШАГ {s.num}</div>
+                  <div className="text-xs font-bold text-teal-700">
+                    {lang === 'tj' ? `ҚАДАМИ ${s.num}` : `ШАГ ${s.num}`}
+                  </div>
                   <h3 className="text-base font-bold text-slate-900 mt-0.5">{s.title}</h3>
                   <p className="text-xs text-slate-600 mt-1 leading-relaxed">{s.desc}</p>
                 </div>

@@ -214,10 +214,16 @@ export const EconomicsPage: React.FC = () => {
 
   const markingLabel = (m: EconomicDataMarking) =>
     m === 'confirmed'
-      ? 'Подтверждено ответственным сотрудником'
+      ? isTj
+        ? 'Аз ҷониби корманди масъул тасдиқ шудааст'
+        : 'Подтверждено ответственным сотрудником'
       : m === 'preliminary'
-        ? 'Предварительная оценка'
-        : 'Демонстрационные данные';
+        ? isTj
+          ? 'Арзёбии пешакӣ'
+          : 'Предварительная оценка'
+        : isTj
+          ? 'Маълумоти намоишӣ'
+          : 'Демонстрационные данные';
 
   return (
     <div className="space-y-6">
@@ -225,12 +231,13 @@ export const EconomicsPage: React.FC = () => {
         <div>
           <h1 className="text-2xl font-extrabold text-slate-900">
             {isTj
-              ? 'Таҳлили иқтисодии водоканал'
+              ? 'Таҳлили иқтисодии идораи обтаъминкунӣ (арзёбии пешакӣ)'
               : 'Экономическая аналитика водоканала (предварительная оценка)'}
           </h1>
           <p className="text-sm text-slate-600">
-            Раздельная оценка недопоставленного объёма (м³), расчётной выручки, затрат, экономии и
-            предварительной чистой нагрузки (сомони). Без автоматических списаний и штрафов.
+            {isTj
+              ? 'Арзёбии ҷудогонаи ҳаҷми дастнорасшудаи об (м³), даромади эҳтимолӣ, хароҷоти иловагӣ, сарфа ва бори холиси иқтисодӣ (сомонӣ). Бе ҷарима ва ҳисобкунии худкор.'
+              : 'Раздельная оценка недопоставленного объёма (м³), расчётной выручки, затрат, экономии и предварительной чистой нагрузки (сомони). Без автоматических списаний и штрафов.'}
           </p>
         </div>
 
@@ -240,7 +247,7 @@ export const EconomicsPage: React.FC = () => {
           className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50"
         >
           <Download className="h-4 w-4" />
-          <span>Экспорт CSV (с методикой)</span>
+          <span>{isTj ? 'Содироти CSV (бо методика)' : 'Экспорт CSV (с методикой)'}</span>
         </button>
       </div>
 
@@ -249,25 +256,56 @@ export const EconomicsPage: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 font-bold text-amber-950 text-sm">
             <BookOpen className="h-4 w-4 text-amber-700" />
-            <span>Демонстрационный учебный пример (Раздел 3.4 ТЗ)</span>
+            <span>
+              {isTj
+                ? 'Мисоли таълимии намоишӣ (бахши 3.4 Супориши техникӣ)'
+                : 'Демонстрационный учебный пример (Раздел 3.4 ТЗ)'}
+            </span>
           </div>
-          <StatusBadge variant="warning">Демонстрационные данные (не реальные тарифы Душанбе)</StatusBadge>
+          <StatusBadge variant="warning">
+            {isTj
+              ? 'Маълумоти намоишӣ (тарифҳои воқеии Душанбе нестанд)'
+              : 'Демонстрационные данные (не реальные тарифы Душанбе)'}
+          </StatusBadge>
         </div>
         <p className="text-xs text-amber-900">
-          Отключение <strong>{trainingExample.input.durationHours} ч</strong>, базовый расход{' '}
-          <strong>{trainingExample.input.baselineFlowM3PerHour} м³/ч</strong>, фактическая подача{' '}
-          <strong>{trainingExample.input.actualSuppliedM3} м³</strong> → недопоставленный объём{' '}
-          <strong>{trainingExample.result.undersuppliedVolumeM3} м³</strong>. При условном тарифе{' '}
-          <strong>{trainingExample.input.tariffSomoniPerM3?.toFixed(2)} сомони/м³</strong> оценка
-          недополученной выручки ={' '}
-          <strong>{trainingExample.result.estimatedLostRevenue} сомони</strong>. Доп. расходы{' '}
-          <strong>{trainingExample.result.totalAdditionalCosts} сомони</strong> − экономия
-          переменных затрат <strong>{trainingExample.result.savedVariableCost} сомони</strong> =
-          предварительная чистая нагрузка{' '}
-          <strong className="text-sm text-amber-950">
-            {trainingExample.result.preliminaryNetBurden} сомони
-          </strong>
-          .
+          {isTj ? (
+            <>
+              Қатъи об <strong>{trainingExample.input.durationHours} соат</strong>, сарфи меъёрӣ{' '}
+              <strong>{trainingExample.input.baselineFlowM3PerHour} м³/соат</strong>, таъмини
+              воқеӣ <strong>{trainingExample.input.actualSuppliedM3} м³</strong> → ҳаҷми
+              норасои об <strong>{trainingExample.result.undersuppliedVolumeM3} м³</strong>. Бо
+              тарифи шартӣ{' '}
+              <strong>{trainingExample.input.tariffSomoniPerM3?.toFixed(2)} сомонӣ/м³</strong>{' '}
+              арзёбии даромади нагирифташуда ={' '}
+              <strong>{trainingExample.result.estimatedLostRevenue} сомонӣ</strong>. Хароҷоти
+              иловагӣ <strong>{trainingExample.result.totalAdditionalCosts} сомонӣ</strong> −
+              сарфаи хароҷоти тағйирёбанда{' '}
+              <strong>{trainingExample.result.savedVariableCost} сомонӣ</strong> = бори пешакии
+              холис{' '}
+              <strong className="text-sm text-amber-950">
+                {trainingExample.result.preliminaryNetBurden} сомонӣ
+              </strong>
+              .
+            </>
+          ) : (
+            <>
+              Отключение <strong>{trainingExample.input.durationHours} ч</strong>, базовый расход{' '}
+              <strong>{trainingExample.input.baselineFlowM3PerHour} м³/ч</strong>, фактическая
+              подача <strong>{trainingExample.input.actualSuppliedM3} м³</strong> → недопоставленный
+              объём <strong>{trainingExample.result.undersuppliedVolumeM3} м³</strong>. При условном
+              тарифе <strong>{trainingExample.input.tariffSomoniPerM3?.toFixed(2)} сомони/м³</strong>{' '}
+              оценка недополученной выручки ={' '}
+              <strong>{trainingExample.result.estimatedLostRevenue} сомони</strong>. Доп. расходы{' '}
+              <strong>{trainingExample.result.totalAdditionalCosts} сомони</strong> − экономия
+              переменных затрат <strong>{trainingExample.result.savedVariableCost} сомони</strong> =
+              предварительная чистая нагрузка{' '}
+              <strong className="text-sm text-amber-950">
+                {trainingExample.result.preliminaryNetBurden} сомони
+              </strong>
+              .
+            </>
+          )}
         </p>
       </div>
 
@@ -278,7 +316,7 @@ export const EconomicsPage: React.FC = () => {
           onChange={(e) => setDistrictFilter(e.target.value as 'all' | DistrictId)}
           className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold"
         >
-          <option value="all">Все 4 района Душанбе</option>
+          <option value="all">{isTj ? 'Ҳамаи 4 ноҳияи Душанбе' : 'Все 4 района Душанбе'}</option>
           {db.districts.map((d) => (
             <option key={d.id} value={d.id}>
               {isTj ? d.nameTj : d.nameRu}
@@ -291,9 +329,9 @@ export const EconomicsPage: React.FC = () => {
           onChange={(e) => setTypeFilter(e.target.value as 'all' | OutageType)}
           className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold"
         >
-          <option value="all">Все типы (план + авария)</option>
-          <option value="plan">Плановые</option>
-          <option value="emergency">Аварийные</option>
+          <option value="all">{isTj ? 'Ҳамаи намудҳо (нақшавӣ + садама)' : 'Все типы (план + авария)'}</option>
+          <option value="plan">{isTj ? 'Нақшавӣ' : 'Плановые'}</option>
+          <option value="emergency">{isTj ? 'Садамавӣ' : 'Аварийные'}</option>
         </select>
 
         <select
@@ -301,19 +339,19 @@ export const EconomicsPage: React.FC = () => {
           onChange={(e) => setCauseFilter(e.target.value as 'all' | OutageCauseCategory)}
           className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold"
         >
-          <option value="all">Все причины</option>
-          <option value="technical_works">Технические работы</option>
-          <option value="accident">Авария</option>
-          <option value="power_outage">Отключение электроэнергии</option>
-          <option value="pump_stop">Остановка насосов</option>
-          <option value="other">Иная причина</option>
+          <option value="all">{isTj ? 'Ҳамаи сабабҳо' : 'Все причины'}</option>
+          <option value="technical_works">{isTj ? 'Корҳои техникӣ' : 'Технические работы'}</option>
+          <option value="accident">{isTj ? 'Садама дар шабака' : 'Авария'}</option>
+          <option value="power_outage">{isTj ? 'Қатъи барқ' : 'Отключение электроэнергии'}</option>
+          <option value="pump_stop">{isTj ? 'Боздошти насосҳо' : 'Остановка насосов'}</option>
+          <option value="other">{isTj ? 'Сабаби дигар' : 'Иная причина'}</option>
         </select>
 
         {recurringStreets.length > 0 && (
           <div className="flex items-center gap-1.5 text-xs text-rose-700 font-semibold ml-auto">
             <Repeat className="h-3.5 w-3.5" />
             <span>
-              Повторяющиеся зоны:{' '}
+              {isTj ? 'Минтақаҳои такроршаванда:' : 'Повторяющиеся зоны:'}{' '}
               {recurringStreets.map((s) => `${s.streetName} (${s.count})`).join(', ')}
             </span>
           </div>
@@ -323,33 +361,49 @@ export const EconomicsPage: React.FC = () => {
       {/* Aggregated KPIs */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         <div className="rounded-xl border border-slate-200 bg-white p-3.5">
-          <div className="text-[11px] text-slate-500">Часы отключения</div>
-          <div className="text-xl font-extrabold text-slate-900">{totals.totalHours} ч</div>
+          <div className="text-[11px] text-slate-500">{isTj ? 'Соатҳои қатъи об' : 'Часы отключения'}</div>
+          <div className="text-xl font-extrabold text-slate-900">
+            {totals.totalHours} {isTj ? 'соат' : 'ч'}
+          </div>
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-3.5">
-          <div className="text-[11px] text-slate-500">Домохозяйств (без дублей)</div>
+          <div className="text-[11px] text-slate-500">
+            {isTj ? 'Хонаводаҳо (бе такрор)' : 'Домохозяйств (без дублей)'}
+          </div>
           <div className="text-xl font-extrabold text-slate-900">{deduplicatedHouseholds}</div>
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-3.5">
-          <div className="text-[11px] text-slate-500">Недопоставка воды</div>
+          <div className="text-[11px] text-slate-500">{isTj ? 'Норасои об' : 'Недопоставка воды'}</div>
           <div className="text-xl font-extrabold text-sky-800">{totals.totalUndersupplied} м³</div>
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-3.5">
-          <div className="text-[11px] text-slate-500">Оценка выручки</div>
+          <div className="text-[11px] text-slate-500">{isTj ? 'Арзёбии даромад' : 'Оценка выручки'}</div>
           <div className="text-xl font-extrabold text-amber-800">
-            {totals.totalLostRevenue !== null ? `${totals.totalLostRevenue} сомони` : 'Недостаточно данных'}
+            {totals.totalLostRevenue !== null
+              ? `${totals.totalLostRevenue} ${isTj ? 'сомонӣ' : 'сомони'}`
+              : isTj
+                ? 'Маълумот нокифоя'
+                : 'Недостаточно данных'}
           </div>
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-3.5">
-          <div className="text-[11px] text-slate-500">Доп. расходы − экономия</div>
+          <div className="text-[11px] text-slate-500">
+            {isTj ? 'Хароҷот − сарфа' : 'Доп. расходы − экономия'}
+          </div>
           <div className="text-sm font-extrabold text-slate-900 mt-1">
-            {totals.totalCosts} − {totals.totalSavings} сомони
+            {totals.totalCosts} − {totals.totalSavings} {isTj ? 'сомонӣ' : 'сомони'}
           </div>
         </div>
         <div className="rounded-xl border border-teal-200 bg-teal-50/70 p-3.5">
-          <div className="text-[11px] text-teal-800 font-semibold">Чистая нагрузка</div>
+          <div className="text-[11px] text-teal-800 font-semibold">
+            {isTj ? 'Бори холиси иқтисодӣ' : 'Чистая нагрузка'}
+          </div>
           <div className="text-xl font-extrabold text-teal-950">
-            {totals.totalBurden !== null ? `${totals.totalBurden} сомони` : 'Недостаточно данных'}
+            {totals.totalBurden !== null
+              ? `${totals.totalBurden} ${isTj ? 'сомонӣ' : 'сомони'}`
+              : isTj
+                ? 'Маълумот нокифоя'
+                : 'Недостаточно данных'}
           </div>
         </div>
       </div>

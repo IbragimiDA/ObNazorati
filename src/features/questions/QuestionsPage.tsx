@@ -173,21 +173,31 @@ export const QuestionsPage: React.FC = () => {
               }
             >
               {appeal.priority === 'high'
-                ? 'Высокий приоритет'
+                ? isTj
+                  ? 'Афзалияти баланд'
+                  : 'Высокий приоритет'
                 : appeal.priority === 'medium'
-                  ? 'Средний приоритет'
-                  : 'Обычный'}
+                  ? isTj
+                    ? 'Афзалияти миёна'
+                    : 'Средний приоритет'
+                  : isTj
+                    ? 'Муқаррарӣ'
+                    : 'Обычный'}
             </StatusBadge>
             <StatusBadge variant="info">
               {isTj ? categoryLabels[appeal.category].tj : categoryLabels[appeal.category].ru}
             </StatusBadge>
             {unreadFromResident > 0 && (
-              <StatusBadge variant="danger">Новых от жителя: {unreadFromResident}</StatusBadge>
+              <StatusBadge variant="danger">
+                {isTj ? `Паёми нав аз сокин: ${unreadFromResident}` : `Новых от жителя: ${unreadFromResident}`}
+              </StatusBadge>
             )}
             {overdue && (
               <StatusBadge variant="warning">
                 <Clock className="h-3 w-3" />
-                <span>Не обработано &gt;{db.appealOverdueHours}ч</span>
+                <span>
+                  {isTj ? `Коркард нашуд >${db.appealOverdueHours} соат` : `Не обработано >${db.appealOverdueHours}ч`}
+                </span>
               </StatusBadge>
             )}
           </div>
@@ -198,17 +208,20 @@ export const QuestionsPage: React.FC = () => {
         </div>
 
         <div className="text-xs text-slate-600">
-          Район: <strong>{isTj ? district?.nameTj : district?.nameRu}</strong> • ул.{' '}
-          {isTj ? street?.nameTj : street?.nameRu}, {appeal.address} • Семья:{' '}
-          <strong>{appeal.householdId}</strong> • {formatDushanbeDateTime(appeal.createdAt)}
+          {isTj ? 'Ноҳия:' : 'Район:'}{' '}
+          <strong>{isTj ? district?.nameTj : district?.nameRu}</strong> •{' '}
+          {isTj ? 'кӯч.' : 'ул.'} {isTj ? street?.nameTj : street?.nameRu}, {appeal.address} •{' '}
+          {isTj ? 'Оила:' : 'Семья:'} <strong>{appeal.householdId}</strong> •{' '}
+          {formatDushanbeDateTime(appeal.createdAt)}
         </div>
 
         {appeal.category === 'water_quality' && (
           <div className="rounded-xl border border-amber-300 bg-amber-50 p-2.5 text-xs text-amber-950 flex items-start gap-2">
             <ShieldAlert className="h-4 w-4 text-amber-700 shrink-0 mt-0.5" />
             <span>
-              Не выдавать заключение о безопасности воды на основе одной жалобы. Передайте в
-              лабораторию / службу качества воды.
+              {isTj
+                ? 'Дар асоси як шикоят хулоса оид ба бехатарии об надиҳед. Маълумотро ба озмоишгоҳ / хадамоти сифати об фиристед.'
+                : 'Не выдавать заключение о безопасности воды на основе одной жалобы. Передайте в лабораторию / службу качества воды.'}
             </span>
           </div>
         )}
@@ -239,7 +252,7 @@ export const QuestionsPage: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <div>
             <label className="block text-[11px] font-semibold text-slate-500 mb-1">
-              Ответственный оператор
+              {isTj ? 'Оператори масъул' : 'Ответственный оператор'}
             </label>
             <input
               type="text"
@@ -252,14 +265,14 @@ export const QuestionsPage: React.FC = () => {
                   assignee: e.target.value,
                 })
               }
-              placeholder="Оператор / бригада"
+              placeholder={isTj ? 'Оператор / даста' : 'Оператор / бригада'}
               className="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs"
             />
           </div>
 
           <div>
             <label className="block text-[11px] font-semibold text-slate-500 mb-1">
-              Связать с отключением
+              {isTj ? 'Пайваст ба қатъи об' : 'Связать с отключением'}
             </label>
             <select
               value={appeal.linkedOutageId ?? ''}
@@ -273,7 +286,7 @@ export const QuestionsPage: React.FC = () => {
               }
               className="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
             >
-              <option value="">— Не связано —</option>
+              <option value="">{isTj ? '— Пайваст нест —' : '— Не связано —'}</option>
               {db.outages.map((o) => (
                 <option key={o.id} value={o.id}>
                   {o.title}
@@ -284,7 +297,9 @@ export const QuestionsPage: React.FC = () => {
 
           <div>
             <label className="block text-[11px] font-semibold text-slate-500 mb-1">
-              Основание закрытия (если без подтв. жителя)
+              {isTj
+                ? 'Асоси пӯшидан (бе тасдиқи сокин)'
+                : 'Основание закрытия (если без подтв. жителя)'}
             </label>
             <input
               type="text"
@@ -292,7 +307,9 @@ export const QuestionsPage: React.FC = () => {
               onChange={(e) =>
                 setClosureDrafts((prev) => ({ ...prev, [appeal.id]: e.target.value }))
               }
-              placeholder="Работы выполнены / инцидент закрыт"
+              placeholder={
+                isTj ? 'Корҳо иҷро шуданд / ҳодиса пӯшида шуд' : 'Работы выполнены / инцидент закрыт'
+              }
               className="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs"
             />
           </div>
@@ -306,7 +323,11 @@ export const QuestionsPage: React.FC = () => {
             onChange={(e) =>
               setReplyDrafts((prev) => ({ ...prev, [appeal.id]: e.target.value }))
             }
-            placeholder="Написать ответ жителю (поступит в его личную историю)..."
+            placeholder={
+              isTj
+                ? 'Навиштани ҷавоб ба сокин (дар таърихи шахсии ӯ нигоҳ дошта мешавад)...'
+                : 'Написать ответ жителю (поступит в его личную историю)...'
+            }
             className="flex-1 min-w-[220px] rounded-xl border border-slate-300 px-3 py-1.5 text-xs"
           />
           <button
@@ -315,7 +336,7 @@ export const QuestionsPage: React.FC = () => {
             className="inline-flex items-center gap-1.5 rounded-xl bg-sky-700 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-sky-800"
           >
             <Send className="h-3.5 w-3.5" />
-            <span>Отправить ответ</span>
+            <span>{isTj ? 'Фиристодани ҷавоб' : 'Отправить ответ'}</span>
           </button>
         </div>
         {replyErrorMap[appeal.id] && (
@@ -369,29 +390,37 @@ export const QuestionsPage: React.FC = () => {
       {/* Appeals Analytics Summary */}
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
         <div className="rounded-xl border border-slate-200 bg-white p-3">
-          <div className="text-[11px] text-slate-500">Всего обращений</div>
+          <div className="text-[11px] text-slate-500">
+            {isTj ? 'Ҳамаи муроҷиатҳо' : 'Всего обращений'}
+          </div>
           <div className="text-xl font-extrabold text-slate-900">{analytics.total}</div>
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-3">
-          <div className="text-[11px] text-slate-500">Открытых</div>
+          <div className="text-[11px] text-slate-500">{isTj ? 'Кушода' : 'Открытых'}</div>
           <div className="text-xl font-extrabold text-amber-700">{analytics.openCount}</div>
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-3">
-          <div className="text-[11px] text-slate-500">Повторная связь</div>
+          <div className="text-[11px] text-slate-500">
+            {isTj ? 'Тамоси такрорӣ' : 'Повторная связь'}
+          </div>
           <div className="text-xl font-extrabold text-rose-700">
             {analytics.needingFollowUpCount}
           </div>
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-3">
-          <div className="text-[11px] text-slate-500">Сред. первый ответ</div>
+          <div className="text-[11px] text-slate-500">
+            {isTj ? 'Миёнаи ҷавоби аввал' : 'Сред. первый ответ'}
+          </div>
           <div className="text-xl font-extrabold text-sky-700">
             {analytics.avgFirstResponseMinutes !== null
-              ? `${analytics.avgFirstResponseMinutes} мин`
+              ? `${analytics.avgFirstResponseMinutes} ${isTj ? 'дақ' : 'мин'}`
               : '—'}
           </div>
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-3">
-          <div className="text-[11px] text-slate-500">Закрыто / Повторно</div>
+          <div className="text-[11px] text-slate-500">
+            {isTj ? 'Пӯшида / Аз нав' : 'Закрыто / Повторно'}
+          </div>
           <div className="text-sm font-extrabold text-slate-900 mt-1">
             {analytics.closedPercent !== null ? `${analytics.closedPercent}%` : '—'} /{' '}
             {analytics.reopenedPercent !== null ? `${analytics.reopenedPercent}%` : '—'}
@@ -408,7 +437,7 @@ export const QuestionsPage: React.FC = () => {
               onChange={(e) => setDistrictFilter(e.target.value as 'all' | DistrictId)}
               className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold"
             >
-              <option value="all">Все 4 района Душанбе</option>
+              <option value="all">{isTj ? 'Ҳамаи 4 ноҳияи Душанбе' : 'Все 4 района Душанбе'}</option>
               {db.districts.map((d) => (
                 <option key={d.id} value={d.id}>
                   {isTj ? d.nameTj : d.nameRu}
@@ -426,12 +455,18 @@ export const QuestionsPage: React.FC = () => {
               }`}
             >
               <Layers className="h-3.5 w-3.5" />
-              <span>Группировать по инциденту / улице</span>
+              <span>
+                {isTj ? 'Гурӯҳбандӣ аз рӯи ҳодиса / кӯча' : 'Группировать по инциденту / улице'}
+              </span>
             </button>
           </div>
 
           <div className="flex items-center gap-2 text-xs text-slate-600">
-            <span>Напоминание о необработанном (ч, не гарантия):</span>
+            <span>
+              {isTj
+                ? 'Ёдраскунӣ барои коркарднашуда (соат, кафолат нест):'
+                : 'Напоминание о необработанном (ч, не гарантия):'}
+            </span>
             <input
               type="number"
               min={0.5}
@@ -453,7 +488,7 @@ export const QuestionsPage: React.FC = () => {
                 : 'border border-slate-200 bg-white text-slate-700'
             }`}
           >
-            Все ({db.residentAppeals.length})
+            {isTj ? `Ҳама (${db.residentAppeals.length})` : `Все (${db.residentAppeals.length})`}
           </button>
           <button
             type="button"
@@ -464,7 +499,9 @@ export const QuestionsPage: React.FC = () => {
                 : 'border border-rose-200 bg-rose-50 text-rose-800'
             }`}
           >
-            Требуют повторной связи ({analytics.needingFollowUpCount})
+            {isTj
+              ? `Тамоси такрорӣ лозим (${analytics.needingFollowUpCount})`
+              : `Требуют повторной связи (${analytics.needingFollowUpCount})`}
           </button>
           {APPEAL_STATUS_ORDER.map((st) => (
             <button

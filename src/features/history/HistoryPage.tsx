@@ -6,7 +6,8 @@ import { formatDushanbeDateTime } from '../../domain/validation';
 import { StatusBadge } from '../../ui/StatusBadge';
 
 export const HistoryPage: React.FC = () => {
-  const { db, selectedOutage, currentVersion } = useApp();
+  const { db, lang, selectedOutage, currentVersion } = useApp();
+  const isTj = lang === 'tj';
   const [inspectHouseholdId, setInspectHouseholdId] = useState('H-01');
 
   const outageVersions = useMemo(
@@ -38,10 +39,12 @@ export const HistoryPage: React.FC = () => {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-extrabold text-slate-900">
-          История версий, сравнение и аудит
+          {isTj ? 'Таърихи нусхаҳо, муқоиса ва аудит' : 'История версий, сравнение и аудит'}
         </h1>
         <p className="text-sm text-slate-600">
-          Неизменяемые версии графика и полная трассировка статуса каждой семьи.
+          {isTj
+            ? 'Нусхаҳои тағйирнаёбандаи ҷадвал ва пайгирии пурраи вазъияти ҳар оила.'
+            : 'Неизменяемые версии графика и полная трассировка статуса каждой семьи.'}
         </p>
       </div>
 
@@ -49,22 +52,28 @@ export const HistoryPage: React.FC = () => {
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-4">
         <div className="flex items-center gap-2 font-bold text-slate-900">
           <GitCompare className="h-5 w-5 text-sky-700" />
-          <span>Сравнение версий ({selectedOutage.title})</span>
+          <span>
+            {isTj
+              ? `Муқоисаи нусхаҳо (${selectedOutage.title})`
+              : `Сравнение версий (${selectedOutage.title})`}
+          </span>
         </div>
 
         {outageVersions.length === 0 ? (
-          <p className="text-sm text-slate-500">Опубликованных версий пока нет.</p>
+          <p className="text-sm text-slate-500">
+            {isTj ? 'Ҳоло нусхаҳои нашршуда нестанд.' : 'Опубликованных версий пока нет.'}
+          </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="border-b border-slate-200 text-xs uppercase text-slate-500">
                 <tr>
-                  <th className="py-2 pr-4">Версия</th>
-                  <th className="py-2 pr-4">Ревизия</th>
-                  <th className="py-2 pr-4">Окно времени</th>
-                  <th className="py-2 pr-4">Улицы</th>
-                  <th className="py-2 pr-4">Новых / исключено</th>
-                  <th className="py-2">Охват</th>
+                  <th className="py-2 pr-4">{isTj ? 'Нусха' : 'Версия'}</th>
+                  <th className="py-2 pr-4">{isTj ? 'Бознигарӣ' : 'Ревизия'}</th>
+                  <th className="py-2 pr-4">{isTj ? 'Вақти кор' : 'Окно времени'}</th>
+                  <th className="py-2 pr-4">{isTj ? 'Кӯчаҳо' : 'Улицы'}</th>
+                  <th className="py-2 pr-4">{isTj ? 'Нав / хориҷшуда' : 'Новых / исключено'}</th>
+                  <th className="py-2">{isTj ? 'Фарогирӣ' : 'Охват'}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">

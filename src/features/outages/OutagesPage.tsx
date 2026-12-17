@@ -224,16 +224,21 @@ export const OutagesPage: React.FC = () => {
     setNewStreetOpen(false);
   };
 
+  const isTj = lang === 'tj';
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-extrabold text-slate-900">
-            Отключения: черновик и публикация версий
+            {isTj
+              ? 'Қатъи об: лоиҳа ва нашри нусхаҳо'
+              : 'Отключения: черновик и публикация версий'}
           </h1>
           <p className="text-sm text-slate-600">
-            Правка черновика не меняет прошлую версию. Нажатие «Опубликовать» создаёт неизменяемый
-            снимок V1, V2...
+            {isTj
+              ? 'Таҳрири лоиҳа нусхаи қаблиро тағйир намедиҳад. Тугмаи «Нашр кардан» нусхаи тағйирнаёбандаи V1, V2... месозад.'
+              : 'Правка черновика не меняет прошлую версию. Нажатие «Опубликовать» создаёт неизменяемый снимок V1, V2...'}
           </p>
         </div>
 
@@ -255,7 +260,7 @@ export const OutagesPage: React.FC = () => {
             className="inline-flex items-center gap-1.5 rounded-xl border border-sky-300 bg-white px-3 py-2 text-sm font-semibold text-sky-900 hover:bg-sky-50"
           >
             <Plus className="h-4 w-4" />
-            <span>Плановое</span>
+            <span>{isTj ? 'Нақшавӣ' : 'Плановое'}</span>
           </button>
           <button
             type="button"
@@ -263,7 +268,7 @@ export const OutagesPage: React.FC = () => {
             className="inline-flex items-center gap-1.5 rounded-xl border border-rose-300 bg-rose-50 px-3 py-2 text-sm font-semibold text-rose-900 hover:bg-rose-100"
           >
             <ShieldAlert className="h-4 w-4" />
-            <span>Аварийное</span>
+            <span>{isTj ? 'Садамавӣ' : 'Аварийное'}</span>
           </button>
         </div>
       </div>
