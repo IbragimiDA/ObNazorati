@@ -1,0 +1,89 @@
+{
+  "app": {
+    "name": "ObNazorat",
+    "motto": "Каждый дом в курсе",
+    "meaning": "Об = вода • Назорат = контроль",
+    "demoBadge": "ДЕМО — реальная рассылка отключена",
+    "notApprovedNotice": "Учебный прототип команды для Хакатона WSIP-1 (Душанбе, Кейс 5). Заказ или одобрение водоканала и органов власти не получены.",
+    "roleSwitcherLabel": "Демо-переключатель роли (не является авторизацией)",
+    "roles": {
+      "dispatcher": "Диспетчер",
+      "resident": "Житель",
+      "governance": "Руководство"
+    },
+    "timezone": "Asia/Dushanbe (UTC+5)",
+    "offlineOn": "Имитация офлайн-режима активна: данные сохраняются локально, отправка отключена",
+    "offlineOff": "Сетевой режим (демо)",
+    "resetDemo": "Сброс демо",
+    "backupJson": "Резервная копия"
+  },
+  "nav": {
+    "home": "Главная",
+    "problems": "Проблемы Душанбе",
+    "resident": "Отключения для жителя",
+    "pilot": "План пилота",
+    "dashboard": "Панель",
+    "outages": "Отключения",
+    "households": "Домохозяйства",
+    "notifications": "Уведомления",
+    "followups": "Повторные контакты",
+    "questions": "Обращения и вопросы",
+    "economics": "Эконом. аналитика",
+    "history": "История",
+    "demo": "Демонстрация",
+    "governance": "Обзор руководства",
+    "map": "Карта-схема и график",
+    "emergency": "Аварии и подвоз",
+    "social": "Соцобъекты и помощь",
+    "quality": "Качество воды"
+  },
+  "sections": {
+    "public": "Публичная часть",
+    "dispatcher": "Рабочее место диспетчера",
+    "governance": "Для руководства",
+    "extensions": "Масштаб Душанбе"
+  },
+  "status": {
+    "verified": "Проверен",
+    "unverified": "Не проверен",
+    "missing": "Не указан",
+    "unavailable": "Недоступен",
+    "not_sent": "Не отправлено",
+    "demo_sent": "Демо-отправлено",
+    "call_done": "Звонок выполнен",
+    "mahalla_handed": "Передано махалле",
+    "error": "Ошибка отправки",
+    "pending": "Ожидается",
+    "confirmed": "Подтверждено",
+    "not_received": "Не получил",
+    "needs_clarification": "Уточнить",
+    "no_answer": "Нет ответа",
+    "stale": "Устарело",
+    "new": "Новый",
+    "in_progress": "В работе",
+    "answered": "Отвечен",
+    "closed": "Закрыт",
+    "no_data": "нет данных"
+  },
+  "channels": {
+    "telegram": "Telegram",
+    "whatsapp": "WhatsApp",
+    "sms": "SMS",
+    "call": "Звонок",
+    "mahalla": "Махалля",
+    "none": "Не указан"
+  },
+  "common": {
+    "copy": "Копировать",
+    "copied": "Скопировано",
+    "save": "Сохранить",
+    "cancel": "Отмена",
+    "close": "Закрыть",
+    "print": "Печать",
+    "exportCsv": "Экспорт CSV",
+    "search": "Поиск...",
+    "resetFilters": "Сбросить фильтры",
+    "clarifyChannel": "Уточнить канал",
+    "noRecipients": "нет получателей"
+  }
+}
